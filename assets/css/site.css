@@ -127,3 +127,4 @@ tbody th{font-weight:700;background:var(--ivory)}
 .faq summary h3{font-size:1.05rem;margin:0;font-family:var(--body);font-weight:700;color:var(--burgundy);line-height:1.35}
 @media print{.site-header,.site-footer,.askus,.toast{display:none}}
 
+ul.plain{list-style:none;padding:0;margin:0}ul.plain li{margin:0 0 .6em}
