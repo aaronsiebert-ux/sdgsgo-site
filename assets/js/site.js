@@ -17,7 +17,7 @@
   box.querySelector('.askus-close').addEventListener('click',function(){open(false)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!panel.hidden)open(false)});
   var stop='a an and are as at be but by can do does for from how i if in is it its me my of on or our so that the this to us we what when where which who why will with you your yours'.split(' ');
-  var syn={monthly:'recurring',month:'recurring',repeat:'recurring',future:'scheduled',later:'scheduled',date:'scheduled',schedule:'scheduled',tax:'credit',deduction:'credit','1700':'credit',wife:'spouse',husband:'spouse',married:'spouse',kid:'child',kids:'children',son:'child',daughter:'child',student:'child',apply:'application',applying:'application',income:'income',snap:'snap',tanf:'tanf',receipt:'receipt',receipts:'receipt',acknowledgment:'receipt',donate:'give',donation:'give',gift:'give',gifts:'give',giving:'give',states:'state',idaho:'state',approved:'list',listed:'list',school:'school',schools:'school'};
+  var syn={payroll:'payroll',paycheck:'payroll',employer:'payroll',hr:'payroll',itemize:'itemize',itemizing:'itemize',deduction:'deduction',whitelabel:'white',partner:'white',consultant:'white',accreditation:'white',monthly:'recurring',month:'recurring',repeat:'recurring',future:'scheduled',later:'scheduled',date:'scheduled',schedule:'scheduled',tax:'credit',deduction:'credit','1700':'credit',wife:'spouse',husband:'spouse',married:'spouse',kid:'child',kids:'children',son:'child',daughter:'child',student:'child',apply:'application',applying:'application',income:'income',snap:'snap',tanf:'tanf',receipt:'receipt',receipts:'receipt',acknowledgment:'receipt',donate:'give',donation:'give',gift:'give',gifts:'give',giving:'give',states:'state',idaho:'state',approved:'list',listed:'list',school:'school',schools:'school'};
   function toks(s){return s.toLowerCase().replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(function(w){return w&&stop.indexOf(w)<0}).map(function(w){w=syn[w]||w;return w.length>4?w.replace(/(ing|ed|es|s)$/,''):w})}
   var idx=(window.SDG_FAQ||[]).map(function(f){return{f:f,q:toks(f.q),a:toks(f.a)}});
   function search(q){var t=toks(q);if(!t.length)return[];return idx.map(function(d){var s=0;t.forEach(function(w){if(d.q.indexOf(w)>=0)s+=3;if(d.a.indexOf(w)>=0)s+=1});return{d:d,s:s}}).filter(function(x){return x.s>=3}).sort(function(a,b){return b.s-a.s}).slice(0,3)}
@@ -27,9 +27,31 @@
     var m=document.createElement('p');m.className='small';m.innerHTML='Not what you needed? <a href="'+contact+'">Contact us</a>.';res.appendChild(m);});
   // open FAQ item from hash
   if(location.hash&&/^#q\d+$/.test(location.hash)){var el=document.querySelector(location.hash);if(el&&el.tagName==='DETAILS')el.open=true}
-  // contact form -> mailto
-  var cf=document.querySelector('.contact-form');
-  if(cf){cf.addEventListener('submit',function(e){e.preventDefault();var err=cf.querySelector('.form-error'),n=cf.elements.name.value.trim(),em=cf.elements.email.value.trim(),m=cf.elements.message.value.trim(),tp=cf.elements.topic.value;
-    if(!n||!em||!m||!/^\S+@\S+\.\S+$/.test(em)){err.textContent='Please fill in your name, a valid email and a message.';err.hidden=false;return}
-    err.hidden=true;location.href='mailto:'+cf.getAttribute('data-to')+'?subject='+encodeURIComponent('Website question: '+tp)+'&body='+encodeURIComponent(m+'\n\n'+n+'\n'+em);});}
+  // Lead forms (contact / partner / payroll): post to the SDG SGO lead service, which creates a lead in the CRM.
+  // If the service can't be reached, fall back to the visitor's email app so nothing is lost.
+  var ENDPOINT='https://sdgsgo-lead.annasis.workers.dev';
+  document.querySelectorAll('.lead-form').forEach(function(cf){
+    cf.addEventListener('submit',function(e){e.preventDefault();
+      var f=cf.elements,err=cf.querySelector('.form-error'),ok=cf.querySelector('.form-ok'),btn=cf.querySelector('button[type=submit]');
+      var g=function(n){return f[n]?f[n].value.trim():''};
+      ok.hidden=true;
+      var need=[];if(!g('name'))need.push('your name');if(!/^\S+@\S+\.\S+$/.test(g('email')))need.push('a valid email');
+      if(f.message&&f.message.required&&!g('message'))need.push('a message');if(f.organization&&f.organization.required&&!g('organization'))need.push('your organization');
+      if(need.length){err.textContent='Please add '+need.join(', ')+'.';err.hidden=false;return}
+      err.hidden=true;
+      var data={form:cf.getAttribute('data-form'),name:g('name'),email:g('email'),phone:g('phone'),organization:g('organization'),partnerType:g('partnerType'),role:g('role'),topic:g('topic'),message:g('message'),website:g('website'),pageUrl:location.href.split('#')[0],submittedAt:new Date().toISOString()};
+      if(window.SDG_TEST_FORM)data.test=true;
+      btn.disabled=true;var label=btn.textContent;btn.textContent='Sending\u2026';
+      var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){ctl&&ctl.abort()},12000);
+      fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data),signal:ctl?ctl.signal:undefined})
+        .then(function(r){return r.json().then(function(j){return{r:r,j:j}})})
+        .then(function(x){if(!x.r.ok||!x.j.ok)throw new Error('send failed');
+          ok.textContent='Thank you! We received your message and will reply by email.';ok.hidden=false;cf.reset();})
+        .catch(function(){
+          var body=(data.message||'')+'\n\n'+data.name+'\n'+data.email+(data.organization?'\n'+data.organization:'');
+          err.innerHTML='We couldn\u2019t send that automatically, so your email app is opening instead. You can also write to <a href="mailto:'+cf.getAttribute('data-to')+'">'+cf.getAttribute('data-to')+'</a>.';err.hidden=false;
+          location.href='mailto:'+cf.getAttribute('data-to')+'?subject='+encodeURIComponent('Website '+data.form+' form')+'&body='+encodeURIComponent(body);})
+        .then(function(){clearTimeout(tm);btn.disabled=false;btn.textContent=label});
+    });
+  });
 })();
