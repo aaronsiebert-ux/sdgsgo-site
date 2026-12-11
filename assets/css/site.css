@@ -127,11 +127,3 @@ tbody th{font-weight:700;background:var(--ivory)}
 .faq summary h3{font-size:1.05rem;margin:0;font-family:var(--body);font-weight:700;color:var(--burgundy);line-height:1.35}
 @media print{.site-header,.site-footer,.askus,.toast{display:none}}
 
-/* Cookie notice */
-.cookie-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:760px;margin:0 auto;background:var(--ivory,#FAF7F2);color:var(--ink,#231A1C);border:1px solid var(--gold,#C9A44C);border-top-width:3px;border-radius:10px;box-shadow:0 10px 30px rgba(35,26,28,.25);padding:14px 16px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.cookie-banner p{margin:0;flex:1 1 320px;font-size:.92rem;line-height:1.45}
-.cookie-banner a{color:var(--burgundy,#6B1E2E);text-decoration:underline}
-.cookie-actions{display:flex;gap:8px;flex:0 0 auto}
-@media print{.cookie-banner{display:none}}
-body:has(.cookie-banner) .askus{bottom:9.5rem}
-@media(min-width:700px){body:has(.cookie-banner) .askus{bottom:6.5rem}}
