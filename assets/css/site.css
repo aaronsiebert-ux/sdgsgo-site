@@ -128,3 +128,31 @@ tbody th{font-weight:700;background:var(--ivory)}
 @media print{.site-header,.site-footer,.askus,.toast{display:none}}
 
 ul.plain{list-style:none;padding:0;margin:0}ul.plain li{margin:0 0 .6em}
+/* section 25F credit estimator */
+.estimator{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:var(--r);padding:1.5rem;scroll-margin-top:90px}
+.estimator h2{margin-top:0}
+.est-grid{display:grid;gap:1.75rem}
+@media (min-width:860px){.est-grid{grid-template-columns:1fr 1.1fr}}
+.est-inputs .field{margin-bottom:1.1rem}
+.est-money{display:flex;align-items:center;gap:.4rem}
+.est-money span{font-weight:700;color:var(--burgundy);font-size:1.2rem}
+.est-money input{max-width:12rem;font-size:1.15rem;font-weight:700}
+.est-range{width:100%;padding:0;border:0;min-height:44px;accent-color:var(--burgundy);background:transparent}
+.est-scale{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);margin-top:-.4rem}
+.est-presets{display:flex;flex-wrap:wrap;gap:.5rem;margin:.4rem 0 1rem}
+.est-presets button{font:inherit;font-size:.95rem;background:var(--ivory);border:1.5px solid var(--gold);color:var(--wine);border-radius:999px;padding:.35rem .9rem;min-height:40px;cursor:pointer}
+.est-presets button:hover{background:#f3eadb}
+.est-check{display:flex;gap:.6rem;align-items:flex-start;font-weight:400;margin-bottom:1rem}
+.est-check input{width:22px;height:22px;min-height:22px;flex:none;margin-top:.2rem;accent-color:var(--burgundy)}
+.est-results{background:var(--wine);color:var(--ivory);border-radius:var(--r);padding:1.25rem 1.4rem}
+.est-results h3{color:var(--gold);margin-bottom:.8rem}
+.est-row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.6rem 0;border-bottom:1px solid rgba(201,164,76,.35)}
+.est-row:last-child{border-bottom:0}
+.est-row dt{margin:0}.est-row dd{margin:0;font-family:var(--head);font-weight:700;font-size:1.35rem;color:#fff;white-space:nowrap}
+.est-row.big dd{font-size:1.8rem;color:var(--gold)}
+.est-results .small{color:#e9dfd2}
+.est-pay{margin-top:1rem}
+.est-pay table{max-width:none}
+.est-disclaimer{margin-top:1.2rem}
+.est-inputs .field[hidden]{display:none}
+@media (max-width:520px){.estimator{padding:1.1rem}.est-results{padding:1rem}.est-row{flex-wrap:wrap}.est-row dt{flex:1 1 9rem}.est-pay th,.est-pay td{padding:.5rem .45rem;font-size:.92rem}}

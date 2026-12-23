@@ -7,7 +7,7 @@
   function say(html){if(!toast)return;toast.innerHTML=html;toast.hidden=false;clearTimeout(tt);tt=setTimeout(function(){toast.hidden=true},6000);}
   document.addEventListener('click',function(e){var a=e.target.closest('[data-placeholder]');if(!a)return;e.preventDefault();
     var c=document.querySelector('.askus').getAttribute('data-contact');
-    say(a.getAttribute('data-placeholder')==='give'?'Our secure giving form isn\u2019t open yet. Please check back soon, or <a href="'+c+'">contact us</a>.':'Our scholarship application isn\u2019t open yet. Please check back soon, or <a href="'+c+'">contact us</a>.');});
+    say(a.getAttribute('data-placeholder')==='give'?'Thank you for wanting to give! To make a gift, please <a href="'+c+'">contact us</a> and we\u2019ll help you get started.':'Thank you for your interest! To start a scholarship application, please <a href="'+c+'">contact us</a> and we\u2019ll help your family.');});
   // Ask us: keyword search over FAQ content
   var box=document.querySelector('.askus');if(!box)return;
   var fab=box.querySelector('.askus-fab'),panel=box.querySelector('.askus-panel'),form=box.querySelector('.askus-form'),inp=box.querySelector('#askus-q'),res=box.querySelector('.askus-results');
